@@ -8,6 +8,7 @@ ASP.NET Core 10 reference solution with public pages, Markdown content, DocFX do
 - `/docs/` — DocFX 2.78.5 public documentation
 - `/docs/private/` — authenticated Markdown documentation rendered by MVC
 - `/dashboard/` — authenticated dashboard
+- `/dashboard/ui/modals` — interactive confirmation dialog gallery (UI COMPONENTS > Modals)
 - `/account/` — sign-in, registration, and profile pages
 
 ## Requirements

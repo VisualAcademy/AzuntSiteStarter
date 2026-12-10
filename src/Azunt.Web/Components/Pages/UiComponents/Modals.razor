@@ -1,0 +1,136 @@
+@page "/dashboard/ui/modals"
+@layout DashboardLayout
+@attribute [Authorize]
+@attribute [AzuntShellModeAttribute(AzuntShellMode.Authenticated)]
+@using Azunt.Web.Components.Shared.Modals
+
+<PageTitle>Modals - Azunt</PageTitle>
+
+<div class="az-portal-breadcrumb">Dashboard / UI Components / Modals</div>
+<div class="az-portal-title-row">
+    <div>
+        <h1>Modals</h1>
+        <p>Reusable confirmation patterns for dashboard workflows.</p>
+    </div>
+</div>
+
+<div class="az-modal-demo">
+    <div class="az-modal-demo-grid">
+        <section class="az-portal-panel">
+            <div class="az-panel-heading">
+                <div><h2>Approve All</h2><p>Standard confirmation</p></div>
+                <span class="az-status az-neutral">01</span>
+            </div>
+            <div class="az-modal-demo-body">
+                <p>Confirm a batch approval with Cancel first and the primary action on the right.</p>
+                <div class="az-modal-demo-stats">
+                    <div><span>Pending</span><strong>@_pending</strong></div>
+                    <div><span>Approved</span><strong>@(3 - _pending)</strong></div>
+                </div>
+                <div class="az-modal-demo-actions">
+                    <button class="az-button az-button-outline" type="button" @onclick="ResetStandard">Reset</button>
+                    <button class="az-button az-confirm-primary" type="button" disabled="@(_pending == 0)" @onclick="OpenStandardAsync">Approve All</button>
+                </div>
+                <p class="az-modal-demo-result" role="status">@_standardResult</p>
+            </div>
+        </section>
+        <section class="az-portal-panel">
+            <div class="az-panel-heading">
+                <div><h2>Approval prerequisites</h2><p>Blocked confirmation</p></div>
+                <span class="az-status az-neutral">02</span>
+            </div>
+            <div class="az-modal-demo-body">
+                <p>Keep the primary action disabled until required reviews are complete.</p>
+                <label class="az-modal-demo-check">
+                    <input type="checkbox" @bind="_prerequisitesMet" disabled="@_batchApproved" />
+                    Required reviews completed
+                </label>
+                <div class="az-modal-demo-actions">
+                    <button class="az-button az-button-outline" type="button" @onclick="ResetPrerequisites">Reset</button>
+                    <button class="az-button az-confirm-primary" type="button" disabled="@_batchApproved" @onclick="OpenPrerequisitesAsync">Approve All</button>
+                </div>
+                <p class="az-modal-demo-result" role="status">@_prerequisiteResult</p>
+            </div>
+        </section>
+    </div>
+
+    <section class="az-portal-panel">
+        <div class="az-panel-heading"><div><h2>Usage</h2><p>Blazor Interactive Server</p></div></div>
+        <div class="az-modal-demo-body">
+            <p>Use <code>AzuntConfirmDialog</code> with a title, message, and confirmation callback. Open it through a component reference.</p>
+            <pre class="az-modal-demo-code"><code>@UsageExample</code></pre>
+            <p>Cancel receives initial focus. Escape cancels when idle; while confirming, both actions are disabled. The browser restores focus to the opener when it remains available. The examples use temporary state only; no records are saved.</p>
+        </div>
+    </section>
+</div>
+
+<AzuntConfirmDialog @ref="_standardDialog" Title="Approve All Items" Message="Approve all 3 pending items?"
+                    OnConfirm="ApproveStandardAsync" OnCancel="CancelStandard" />
+
+<AzuntConfirmDialog @ref="_prerequisiteDialog" Title="Approve All Items" Message="Approve the pending batch?"
+                    ConfirmDisabled="@(!_prerequisitesMet)" OnConfirm="ApprovePrerequisitesAsync" OnCancel="CancelPrerequisites">
+    @if (!_prerequisitesMet)
+    {
+        <div class="az-modal-demo-warning" role="status">
+            <strong>Complete the required reviews first.</strong>
+            <ul><li>Review 01 — Pending</li><li>Review 02 — Pending</li></ul>
+        </div>
+    }
+</AzuntConfirmDialog>
+
+@code {
+    private AzuntConfirmDialog? _standardDialog;
+    private AzuntConfirmDialog? _prerequisiteDialog;
+    private int _pending = 3;
+    private bool _prerequisitesMet;
+    private bool _batchApproved;
+    private string _standardResult = "Ready to preview.";
+    private string _prerequisiteResult = "Ready to preview.";
+
+    private Task OpenStandardAsync() => _standardDialog?.OpenAsync() ?? Task.CompletedTask;
+    private Task OpenPrerequisitesAsync() => _prerequisiteDialog?.OpenAsync() ?? Task.CompletedTask;
+
+    private async Task ApproveStandardAsync()
+    {
+        await Task.Delay(500); // Demo-only delay to show the busy state.
+        _pending = 0;
+        _standardResult = "3 items approved (demo).";
+    }
+
+    private async Task ApprovePrerequisitesAsync()
+    {
+        if (!_prerequisitesMet) throw new InvalidOperationException("Required reviews are pending.");
+        await Task.Delay(500);
+        _batchApproved = true;
+        _prerequisiteResult = "Batch approved (demo).";
+    }
+
+    private void CancelStandard() => _standardResult = "Approval cancelled. No changes made.";
+    private void CancelPrerequisites() => _prerequisiteResult = "Approval cancelled. No changes made.";
+
+    private void ResetStandard()
+    {
+        _pending = 3;
+        _standardResult = "Ready to preview.";
+    }
+
+    private void ResetPrerequisites()
+    {
+        _prerequisitesMet = false;
+        _batchApproved = false;
+        _prerequisiteResult = "Ready to preview.";
+    }
+
+    private const string UsageExample =
+        "@using Azunt.Web.Components.Shared.Modals\n\n" +
+        "<button type=\"button\" @onclick=\"OpenAsync\">Approve All</button>\n" +
+        "<AzuntConfirmDialog @ref=\"dialog\"\n" +
+        "                    Title=\"Approve All Items\"\n" +
+        "                    Message=\"Approve all pending items?\"\n" +
+        "                    OnConfirm=\"ApproveAsync\" />\n\n" +
+        "@code {\n" +
+        "    private AzuntConfirmDialog? dialog;\n" +
+        "    private Task OpenAsync() => dialog?.OpenAsync() ?? Task.CompletedTask;\n" +
+        "    private Task ApproveAsync() => Task.CompletedTask; // Replace with your service call.\n" +
+        "}";
+}

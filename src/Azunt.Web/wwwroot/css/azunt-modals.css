@@ -1,0 +1,65 @@
+/* Reusable Azunt confirmation dialog. All selectors are scoped to this component. */
+.az-confirm-dialog {
+    width: min(560px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--az-line);
+    border-radius: 8px;
+    background: var(--az-white);
+    color: var(--az-ink);
+    box-shadow: 0 18px 60px rgba(19, 43, 78, .24);
+    font-size: 14px;
+    overflow: hidden;
+}
+.az-confirm-dialog[open] { display: flex; flex-direction: column; }
+.az-confirm-dialog:not([open]) { display: none; }
+.az-confirm-dialog::backdrop { background: rgba(22, 32, 45, .48); }
+.az-confirm-header { padding: 20px 24px; border-bottom: 1px solid var(--az-line); flex: none; }
+.az-confirm-header h2 { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.4; }
+.az-confirm-body { padding: 20px 24px; overflow-y: auto; min-height: 0; line-height: 1.6; }
+.az-confirm-body > p { margin: 0; }
+.az-confirm-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--az-line);
+    flex: none;
+}
+.az-confirm-footer .az-button { min-height: 38px; padding-inline: 16px; font-size: 14px; }
+.az-confirm-footer .az-button-quiet { color: var(--az-ink); }
+.az-confirm-primary { color: #fff; background: #237a43; border-color: #237a43; }
+.az-confirm-primary:not(:disabled):hover { background: #196437; border-color: #196437; }
+.az-confirm-dialog .az-button:hover { transform: none; }
+.az-confirm-dialog .az-button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.az-confirm-dialog .az-button:focus-visible { outline: 2px solid var(--az-blue); outline-offset: 3px; }
+.az-confirm-body .az-confirm-error { margin-top: 14px; padding: 10px 12px; color: #a12323; background: #fff1f0; border: 1px solid #efb9b5; border-radius: 4px; }
+.az-confirm-spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: az-confirm-spin .8s linear infinite; }
+@keyframes az-confirm-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .az-confirm-spinner { animation: none; } .az-confirm-dialog .az-button { transition: none; } }
+@media (max-width: 480px) {
+    .az-confirm-header, .az-confirm-body { padding: 16px; }
+    .az-confirm-footer { padding: 12px 16px; }
+}
+
+/* Component gallery: separate from the reusable dialog styling. */
+.az-modal-demo { display: grid; gap: 18px; }
+.az-modal-demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.az-modal-demo-body { padding: 18px; font-size: 14px; line-height: 1.6; }
+.az-modal-demo-body > p { margin: 0 0 16px; color: var(--az-muted); }
+.az-modal-demo-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+.az-modal-demo-stats > div { background: var(--az-soft); padding: 12px 14px; border: 1px solid var(--az-line); border-radius: 4px; display: grid; gap: 4px; }
+.az-modal-demo-stats span { color: var(--az-muted); font-size: 12px; }
+.az-modal-demo-stats strong { font-size: 25px; line-height: 1.2; }
+.az-modal-demo-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.az-modal-demo-actions .az-button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.az-modal-demo-actions .az-button:focus-visible { outline: 2px solid var(--az-blue); outline-offset: 3px; }
+.az-modal-demo-body .az-modal-demo-result { margin: 14px 0 0; font-size: 13px; }
+.az-modal-demo-check { display: flex; gap: 8px; align-items: center; min-height: 79px; margin-bottom: 18px; }
+.az-modal-demo-warning { margin-top: 14px; background: #fff7e3; border: 1px solid #e9d5a0; border-radius: 4px; color: #72520d; padding: 12px 14px; }
+.az-modal-demo-warning ul { margin: 6px 0 0; padding-left: 20px; }
+.az-modal-demo-code { margin: 0 0 16px; padding: 16px; border: 1px solid var(--az-line); border-radius: 4px; background: var(--az-soft); overflow-x: auto; font-size: 12px; line-height: 1.6; }
+@media (max-width: 950px) { .az-modal-demo-grid { grid-template-columns: minmax(0, 1fr); } }

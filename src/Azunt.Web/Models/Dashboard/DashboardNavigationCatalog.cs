@@ -47,6 +47,7 @@ public static class DashboardNavigationCatalog
                 new("health", "Service health", "health", "/dashboard/monitoring/health")
             ],
             Group: "MANAGEMENT"),
+        new("ui-modals", "Modals", "wireframe", "/dashboard/ui/modals", Group: "UI COMPONENTS"),
         new("documentation", "Documentation", "docs", "/docs/", Group: "LINKS"),
         new("protected-docs", "Protected docs", "shield", "/docs/private/", Group: "LINKS"),
         new("account", "Account", "account", "/account/profile", Group: "LINKS")
