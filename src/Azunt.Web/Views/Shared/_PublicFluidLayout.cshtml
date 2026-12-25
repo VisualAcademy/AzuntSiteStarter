@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="~/css/azunt-core.css" asp-append-version="true" />
   <link rel="stylesheet" href="~/css/azunt-landing.css" asp-append-version="true" />
   <link rel="stylesheet" href="~/css/azunt-landing-fluid.css" asp-append-version="true" />
+  @if (ViewData["NotificationDemo"] is true)
+  {
+    <link rel="stylesheet" href="~/css/az-notifications.css" asp-append-version="true" />
+  }
   @await RenderSectionAsync("Styles", required: false)
 </head>
 <body class="az-public-body az-public-body--fluid"
@@ -31,6 +35,19 @@
   </main>
   <partial name="_PublicFooter" />
   <script src="~/js/azunt-landing.js" asp-append-version="true"></script>
+  @if (ViewData["NotificationDemo"] is true)
+  {
+    <dialog class="az-notice-dialog" aria-labelledby="az-notice-title">
+      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+      <span class="az-eyebrow">Sample notification</span>
+      <h2 id="az-notice-title"></h2>
+      <strong data-az-subject></strong>
+      <time></time>
+      <p></p>
+      <a asp-controller="Samples" asp-action="Notifications">View all notifications →</a>
+    </dialog>
+    <script src="~/js/az-notifications.js" asp-append-version="true"></script>
+  }
   @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

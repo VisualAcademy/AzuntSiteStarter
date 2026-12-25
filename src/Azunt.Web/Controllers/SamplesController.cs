@@ -1,3 +1,4 @@
+using Azunt.Web.Models;
 using Azunt.Web.Models.Shells;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,6 +26,16 @@ public sealed class SamplesController : Controller
     {
         AzuntShellViewData.Set(ViewData, AzuntShellKind.Landing, AzuntShellMode.Public);
         return View();
+    }
+
+    [AllowAnonymous]
+    [HttpGet("notifications")]
+    public IActionResult Notifications([FromQuery] NotificationOptions query)
+    {
+        AzuntShellViewData.Set(ViewData, AzuntShellKind.Landing, AzuntShellMode.Public);
+        if (query.From > query.To)
+            ModelState.AddModelError(nameof(query.To), "The end date must be on or after the start date.");
+        return View(NotificationDemo.Create(query));
     }
 
     [AllowAnonymous]

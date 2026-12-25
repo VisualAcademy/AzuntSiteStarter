@@ -80,6 +80,10 @@
     </nav>
 
     <div class="az-header-actions">
+      @if (ViewData["NotificationDemo"] is true)
+      {
+        <partial name="_NotificationMenu" />
+      }
       <a class="az-icon-action" href="/docs/" aria-label="Documentation" title="Documentation"><svg class="az-icon"><use href="#az-i-code"></use></svg></a>
       @if (User.Identity?.IsAuthenticated == true)
       {

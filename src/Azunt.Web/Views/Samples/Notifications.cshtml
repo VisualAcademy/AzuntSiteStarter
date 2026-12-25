@@ -1,0 +1,123 @@
+@model NotificationDemo
+@using System.Globalization
+@{
+  Layout = "_PublicFluidLayout";
+  ViewData["Title"] = "Notifications";
+  ViewData["NotificationDemo"] = true;
+  var q = Model.Query;
+  var showFilters = q.Details != null || q.Name != null || q.From != null || q.To != null || !ViewData.ModelState.IsValid;
+  var columns = new[] { ("details", "Details"), ("name", "Name"), ("date", "Date") };
+  var first = Math.Max(1, Math.Min(q.PageNumber - 2, Model.Pages - 4));
+  string? Link(int number, string? field = null) => Url.Action("Notifications", "Samples", new
+  {
+    q.Search, q.Details, q.Name, q.Group, q.PageSize, PageNumber = number,
+    From = q.From?.ToString("yyyy-MM-dd"), To = q.To?.ToString("yyyy-MM-dd"),
+    Sort = field ?? q.Sort, Desc = field == null ? q.Desc : field == q.Sort ? !q.Desc : field == "date"
+  });
+}
+<section class="az-shell-width az-notification-list" aria-label="Notifications">
+  <div class="az-notice-title"><h1>Notifications</h1><span>Sample data · UTC</span></div>
+  <div class="az-toolbar">
+    <a href="@Link(q.PageNumber)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 7a6 6 0 1 0-1 4M14 2v5H9"/></svg> Refresh
+    </a>
+    <button type="button" aria-controls="az-notification-filters" aria-expanded="@(showFilters ? "true" : "false")">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14L9 9v4l-2 1V9z"/></svg> Filter
+    </button>
+    <a asp-action="Notifications">Reset</a>
+  </div>
+  <form id="az-notification-query" method="get" asp-controller="Samples" asp-action="Notifications">
+    <input type="hidden" name="Sort" value="@q.Sort" />
+    <input type="hidden" name="Desc" value="@q.Desc.ToString()" />
+    <div class="az-grid-tools">
+      <input name="Search" type="search" value="@q.Search" placeholder="Search details or name" aria-label="Search details or name" maxlength="200" />
+      <label>Group by
+        <select name="Group">
+          <option value="">None</option>
+          @foreach (var (key, label) in columns)
+          {
+            <option value="@key" selected="@(q.Group == key)">@label</option>
+          }
+        </select>
+      </label>
+      <button type="submit">Apply</button>
+      <span class="az-result-count">@(Model.Total == 0 ? 0 : Model.Offset + 1)–@(Model.Offset + Model.Rows.Length) of @Model.Total</span>
+    </div>
+    <div id="az-notification-filters" hidden="@(!showFilters)">
+      <label>Details<input name="Details" value="@q.Details" /></label>
+      <label>Name<input name="Name" value="@q.Name" /></label>
+      <label>From<input type="date" name="From" value="@q.From?.ToString("yyyy-MM-dd")" /></label>
+      <label>To<input type="date" name="To" value="@q.To?.ToString("yyyy-MM-dd")" /></label>
+    </div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+      <div asp-validation-summary="All" class="az-error"></div>
+    }
+  </form>
+  <div class="az-notice-scroll" tabindex="0" role="region" aria-label="Notification results">
+    <table>
+      <thead><tr>
+        @foreach (var (key, label) in columns)
+        {
+          var selected = q.Sort == key;
+          <th scope="col" aria-sort="@(selected ? (q.Desc ? "descending" : "ascending") : "none")">
+            <a href="@Link(1, key)">@label <span aria-hidden="true">@(selected ? (q.Desc ? "↓" : "↑") : "↕")</span></a>
+          </th>
+        }
+      </tr></thead>
+      <tbody>
+      @if (Model.Total == 0)
+      {
+        <tr><td colspan="3" class="az-empty">No notifications found.</td></tr>
+      }
+      @{ string? previous = null; }
+      @foreach (var row in Model.Rows)
+      {
+        var local = row.Created;
+        var group = q.Group switch
+        {
+          "details" => row.Details ?? "", "name" => row.Name ?? "",
+          "date" => local.ToString("MMM d, yyyy", CultureInfo.InvariantCulture), _ => null
+        };
+        if (group != previous)
+        {
+          <tr class="az-group"><th colspan="3"><button type="button" aria-expanded="true">@(string.IsNullOrWhiteSpace(group) ? "Unspecified" : group)</button></th></tr>
+          previous = group;
+        }
+        <tr class="az-entry">
+          <td>
+            <div class="az-entry-title">
+              <partial name="_NotificationIcon" model="row.Kind" />
+              <button type="button" data-az-notice="@row.Description">@row.Details</button>
+            </div>
+          </td>
+          <td>@row.Name</td>
+          <td><time datetime="@local.ToString("O")">@local.ToString("MMM d, yyyy · h:mm tt", CultureInfo.InvariantCulture)</time></td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+  <footer class="az-pager">
+    <label>Rows per page
+      <select form="az-notification-query" name="PageSize">
+        @foreach (var size in new[] { 10, 15, 20, 50, 100 })
+        {
+          <option selected="@(size == q.PageSize)" value="@size">@size</option>
+        }
+      </select>
+    </label>
+    <nav aria-label="Notification pages">
+      <ul class="az-pagination">
+        <li><a aria-label="First page" href="@(q.PageNumber > 1 ? Link(1) : null)">«</a></li>
+        <li><a aria-label="Previous page" href="@(q.PageNumber > 1 ? Link(q.PageNumber - 1) : null)">‹</a></li>
+        @for (var number = first; number <= Math.Min(first + 4, Model.Pages); number++)
+        {
+          <li><a aria-current="@(number == q.PageNumber ? "page" : null)" href="@Link(number)">@number</a></li>
+        }
+        <li><a aria-label="Next page" href="@(q.PageNumber < Model.Pages ? Link(q.PageNumber + 1) : null)">›</a></li>
+        <li><a aria-label="Last page" href="@(q.PageNumber < Model.Pages ? Link(Model.Pages) : null)">»</a></li>
+      </ul>
+    </nav>
+  </footer>
+</section>

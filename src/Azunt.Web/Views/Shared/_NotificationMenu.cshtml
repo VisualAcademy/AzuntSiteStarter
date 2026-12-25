@@ -1,0 +1,30 @@
+@using System.Globalization
+@{
+  var recent = NotificationDemo.Recent.ToArray();
+}
+<div class="az-notice-menu" data-az-action-menu>
+  <button class="az-header-quiet" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="az-notice-panel" data-az-action-trigger>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-3 9h18c-1-2-3-3-3-9M10 21h4M12 2V1"/></svg>
+    <span>Notifications</span>
+  </button>
+  <section id="az-notice-panel" aria-label="Recent notifications" data-az-action-panel hidden>
+    <div class="az-notice-heading">Notifications <span>@recent.Length recent</span></div>
+    <div class="az-notice-feed">
+      @foreach (var item in recent)
+      {
+        <button type="button" class="az-notice-item" data-az-notice="@item.Description">
+          <partial name="_NotificationIcon" model="item.Kind" />
+          <span class="az-notice-body">
+            <strong>@item.Details</strong>
+            <span class="az-notice-meta">
+              <span>@item.Name</span>
+              <time datetime="@item.Created.ToString("O")">@item.Created.ToString("MMM d, yyyy · h:mm tt", CultureInfo.InvariantCulture)</time>
+            </span>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      }
+    </div>
+    <a class="az-notice-all" asp-controller="Samples" asp-action="Notifications">View all notifications →</a>
+  </section>
+</div>

@@ -116,6 +116,7 @@ public static class FluidNavigation
             ], []),
         new("more", "More",
             [
+                new("Notifications", "Inbox and alerts demo", "/samples/mvc/notifications"),
                 new("Getting started", "Setup and implementation guides", "/docs/"),
                 new("Plans & pricing", "Commercial page starter", "/pricing"),
             ],

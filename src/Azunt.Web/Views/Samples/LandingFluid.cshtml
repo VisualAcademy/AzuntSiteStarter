@@ -1,4 +1,5 @@
 @{
+    ViewData["NotificationDemo"] = true;
     Layout = "_PublicFluidLayout";
     ViewData["Title"] = "MVC Landing Fluid Shell";
 }
@@ -11,6 +12,7 @@
       <div class="az-fluid-demo-actions">
         <a class="az-button az-button-primary" href="/samples/mvc/landing">Compare Container</a>
         <a class="az-button az-button-quiet" href="/samples/razor/landing-fluid">Razor Pages Fluid</a>
+        <a class="az-button az-button-quiet" asp-action="Notifications">Notifications demo</a>
       </div>
     </div>
     <div class="az-fluid-demo-preview" aria-label="Full-width layout illustration">
