@@ -1,3 +1,5 @@
+using Azunt.Components.Paging;
+
 namespace Azunt.Web.Models;
 
 public sealed record SampleNotification(int Id, string Kind, string Details, string Name,
@@ -19,7 +21,6 @@ public sealed class NotificationOptions
 
 public sealed record NotificationDemo(NotificationOptions Query, SampleNotification[] Rows, int Total)
 {
-    public int Pages => Math.Max(1, (int)Math.Ceiling((double)Total / Query.PageSize));
     public int Offset => (Query.PageNumber - 1) * Query.PageSize;
 
     // A stable snapshot shared by the header and every page of the demo.
@@ -79,7 +80,8 @@ public sealed record NotificationDemo(NotificationOptions Query, SampleNotificat
         var grouped = descending ? rows.OrderByDescending(GroupKey) : rows.OrderBy(GroupKey);
         var sorted = q.Desc ? grouped.ThenByDescending(Key) : grouped.ThenBy(Key);
         var results = sorted.ThenByDescending(item => item.Id).ToArray();
-        q.PageNumber = Math.Clamp(q.PageNumber, 1, Math.Max(1, (results.Length + q.PageSize - 1) / q.PageSize));
-        return new(q, results.Skip((q.PageNumber - 1) * q.PageSize).Take(q.PageSize).ToArray(), results.Length);
+        var pager = new PagerState(results.Length, q.PageNumber, q.PageSize);
+        q.PageNumber = pager.PageNumber;
+        return new(q, results.Skip(pager.Offset).Take(pager.PageSize).ToArray(), results.Length);
     }
 }

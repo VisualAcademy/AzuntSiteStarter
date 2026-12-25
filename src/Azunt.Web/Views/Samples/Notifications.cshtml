@@ -1,3 +1,4 @@
+@addTagHelper *, Azunt.Components.Mvc
 @model NotificationDemo
 @using System.Globalization
 @{
@@ -7,7 +8,7 @@
   var q = Model.Query;
   var showFilters = q.Details != null || q.Name != null || q.From != null || q.To != null || !ViewData.ModelState.IsValid;
   var columns = new[] { ("details", "Details"), ("name", "Name"), ("date", "Date") };
-  var first = Math.Max(1, Math.Min(q.PageNumber - 2, Model.Pages - 4));
+
   string? Link(int number, string? field = null) => Url.Action("Notifications", "Samples", new
   {
     q.Search, q.Details, q.Name, q.Group, q.PageSize, PageNumber = number,
@@ -27,6 +28,7 @@
     <a asp-action="Notifications">Reset</a>
   </div>
   <form id="az-notification-query" method="get" asp-controller="Samples" asp-action="Notifications">
+    <input type="hidden" name="PageSize" value="@q.PageSize" />
     <input type="hidden" name="Sort" value="@q.Sort" />
     <input type="hidden" name="Desc" value="@q.Desc.ToString()" />
     <div class="az-grid-tools">
@@ -98,26 +100,12 @@
       </tbody>
     </table>
   </div>
-  <footer class="az-pager">
-    <label>Rows per page
-      <select form="az-notification-query" name="PageSize">
-        @foreach (var size in new[] { 10, 15, 20, 50, 100 })
-        {
-          <option selected="@(size == q.PageSize)" value="@size">@size</option>
-        }
-      </select>
-    </label>
-    <nav aria-label="Notification pages">
-      <ul class="az-pagination">
-        <li><a aria-label="First page" href="@(q.PageNumber > 1 ? Link(1) : null)">«</a></li>
-        <li><a aria-label="Previous page" href="@(q.PageNumber > 1 ? Link(q.PageNumber - 1) : null)">‹</a></li>
-        @for (var number = first; number <= Math.Min(first + 4, Model.Pages); number++)
-        {
-          <li><a aria-current="@(number == q.PageNumber ? "page" : null)" href="@Link(number)">@number</a></li>
-        }
-        <li><a aria-label="Next page" href="@(q.PageNumber < Model.Pages ? Link(q.PageNumber + 1) : null)">›</a></li>
-        <li><a aria-label="Last page" href="@(q.PageNumber < Model.Pages ? Link(Model.Pages) : null)">»</a></li>
-      </ul>
-    </nav>
-  </footer>
+  <az-pager total-count="@Model.Total" page-number="@q.PageNumber" page-size="@q.PageSize"
+            page-sizes="10,15,20,50,100" variant="Azure" label="Notification pages" />
 </section>
+@section Styles {
+  <link rel="stylesheet" href="~/_content/Azunt.Components.Mvc/css/az-pager.css" asp-append-version="true" />
+}
+@section Scripts {
+  <script src="~/_content/Azunt.Components.Mvc/js/az-pager.js" asp-append-version="true" defer></script>
+}

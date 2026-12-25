@@ -1,0 +1,27 @@
+.az-pager-demo { padding-block: 36px 56px; max-width: 1360px; }
+.az-pager-intro, .az-pager-settings, .az-pager-settings label {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.az-pager-intro { justify-content: space-between; }
+.az-pager-demo h1 { margin: 6px 0; font-size: clamp(32px, 4vw, 46px); letter-spacing: -.035em; }
+.az-pager-demo p { margin: 0; color: var(--az-muted); line-height: 1.5; }
+.az-pager-settings { margin-block: 22px 16px; font: 14px "Segoe UI", sans-serif; }
+.az-pager-settings select { padding: 6px; font: inherit; color: inherit; background: white; border: 1px solid #97a6b5; border-radius: 3px; }
+.az-pager-settings a, .az-pager-demo summary { color: var(--az-blue); }
+.az-pager-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.az-pager-examples article { padding: 18px 20px 14px; border: 1px solid var(--az-line); border-radius: 10px; min-width: 0; }
+.az-pager-examples h2 { margin: 0 0 5px; font-size: 19px; }
+.az-pager-examples p, .az-pager-demo table, .az-pager-demo summary { font-size: 13px; }
+.az-pager-demo table { margin-top: 16px; border-spacing: 0; width: 100%; text-align: left; }
+.az-pager-demo th, .az-pager-demo td { padding: 7px 10px; border-bottom: 1px solid #e5ebf1; }
+.az-pager-demo th { background: #f4f7fb; font-weight: 600; }
+.az-pager-demo td:first-child { font-variant-numeric: tabular-nums; color: #18578b; }
+.az-pager-demo summary { cursor: pointer; padding: 6px 0; }
+.az-pager-demo pre { background: var(--az-soft); padding: 10px; overflow: auto; }
+@media (max-width: 1100px) {
+  .az-pager-examples { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .az-pager-examples article { padding-inline: 10px; }
+  .az-pager-demo th, .az-pager-demo td { padding-inline: 4px; font-size: 12px; }
+}

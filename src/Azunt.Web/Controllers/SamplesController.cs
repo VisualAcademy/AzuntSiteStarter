@@ -29,6 +29,14 @@ public sealed class SamplesController : Controller
     }
 
     [AllowAnonymous]
+    [HttpGet("pager")]
+    public IActionResult Pager()
+    {
+        AzuntShellViewData.Set(ViewData, AzuntShellKind.Landing, AzuntShellMode.Public);
+        return View();
+    }
+
+    [AllowAnonymous]
     [HttpGet("notifications")]
     public IActionResult Notifications([FromQuery] NotificationOptions query)
     {

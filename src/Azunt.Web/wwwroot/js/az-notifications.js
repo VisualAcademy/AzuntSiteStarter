@@ -33,7 +33,7 @@
     if (!filters.hidden) filters.querySelector('input').focus();
   });
 
-  for (const select of list.querySelectorAll('select')) {
+  for (const select of list.querySelectorAll('#az-notification-query select')) {
     select.addEventListener('change', () => select.form.requestSubmit());
   }
 

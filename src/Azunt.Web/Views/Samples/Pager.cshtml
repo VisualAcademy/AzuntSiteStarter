@@ -1,0 +1,64 @@
+@addTagHelper *, Azunt.Components.Mvc
+@using Azunt.Components.Paging
+@{
+  Layout = "_PublicFluidLayout";
+  ViewData["Title"] = "Pager";
+  var examples = new[] {
+    (PagerVariant.Azure, "Flat controls with a sliding page window"),
+    (PagerVariant.Bootstrap, "Connected buttons with text labels"),
+    (PagerVariant.Compact, "Previous and next with a page counter"),
+    (PagerVariant.ReportWriter, "Jump between groups of five pages")
+  };
+}
+@section Styles {
+  <link rel="stylesheet" href="~/_content/Azunt.Components.Mvc/css/az-pager.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/az-pager-demo.css" asp-append-version="true" />
+}
+<section class="az-shell-width az-pager-demo" aria-labelledby="pager-title">
+  <div class="az-pager-intro">
+    <div>
+      <span class="az-eyebrow">ASP.NET Core MVC</span>
+      <h1 id="pager-title">Pager</h1>
+      <p>Each pager controls its own sample list. Change the record count to test short and empty results.</p>
+    </div>
+    <a class="az-button az-button-quiet" asp-action="Notifications">Server paging demo →</a>
+  </div>
+  <div class="az-pager-settings">
+    <label>Sample records
+      <select id="az-records">
+        <option value="48">48 records</option>
+        <option value="7">7 records</option>
+        <option value="1">1 record</option>
+        <option value="0">No records</option>
+      </select>
+    </label>
+    <a asp-action="Pager">Reset</a>
+  </div>
+  <div class="az-pager-examples">
+    @foreach (var (variant, caption) in examples)
+    {
+      var id = $"pager-{variant}";
+      <article aria-labelledby="@id">
+        <h2 id="@id">@variant</h2>
+        <p>@caption</p>
+        <table aria-label="@variant sample records">
+          <thead><tr><th>Record</th><th>Project</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <az-pager mode="Client" variant="@variant.ToString()" total-count="48" page-size="3"
+                  page-sizes="3,5,10" label="@($"{variant} pages")" />
+        <details>
+          <summary>Tag Helper markup</summary>
+          <pre><code>&lt;az-pager mode="Client" variant="@variant"
+          total-count="48" page-size="3"
+          page-sizes="3,5,10" /&gt;</code></pre>
+        </details>
+      </article>
+    }
+  </div>
+  <noscript>Enable JavaScript to interact with the client examples.</noscript>
+</section>
+@section Scripts {
+  <script src="~/_content/Azunt.Components.Mvc/js/az-pager.js" asp-append-version="true" defer></script>
+  <script src="~/js/az-pager-demo.js" asp-append-version="true" defer></script>
+}

@@ -11,6 +11,13 @@ ASP.NET Core 10 reference solution with public pages, Markdown content, DocFX do
 - `/dashboard/ui/modals` — interactive confirmation dialog gallery (UI COMPONENTS > Modals)
 - `/account/` — sign-in, registration, and profile pages
 
+## MVC pager samples
+
+- [Compare four styles](/samples/mvc/pager) with independent client-side pagers.
+- [Notifications](/samples/mvc/notifications) uses server-side links with the same Tag Helper.
+
+The samples use the Azunt.Components.Mvc NuGet package. It brings in Azunt.Components.Paging automatically. No separate source checkout is required.
+
 ## Requirements
 
 - .NET 10 SDK
